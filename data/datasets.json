@@ -1,0 +1,50 @@
+{
+  "simulated_pv.csv": {
+    "actual_col": "actual_kw",
+    "predicted_col": "predicted_kw",
+    "target": "光伏输出功率",
+    "value_unit": "kW",
+    "error_unit": "kW",
+    "feature_units": {
+      "irradiance_w_m2": "W/m²",
+      "module_temp_c": "°C",
+      "shade_pct": "%"
+    }
+  },
+  "simulated_gdp.csv": {
+    "id_col": "季度",
+    "actual_col": "实际增速",
+    "predicted_col": "预测增速",
+    "target": "GDP 同比增速",
+    "value_unit": "%",
+    "error_unit": "个百分点",
+    "feature_units": {
+      "工业增速": "%",
+      "消费增速": "%"
+    }
+  },
+  "simulated_bikes.csv": {
+    "id_col": "时段",
+    "actual_col": "实际租借",
+    "predicted_col": "预估租借",
+    "target": "共享单车租借量",
+    "value_unit": "次",
+    "error_unit": "次",
+    "feature_units": {
+      "气温": "°C",
+      "降水": "mm"
+    }
+  },
+  "simulated_retail.csv": {
+    "id_col": "周次",
+    "actual_col": "销量",
+    "predicted_col": "预测销量",
+    "target": "零售销量",
+    "value_unit": "件",
+    "error_unit": "件",
+    "feature_units": {
+      "单价": "元",
+      "折扣": "%"
+    }
+  }
+}

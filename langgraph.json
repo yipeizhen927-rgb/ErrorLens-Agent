@@ -1,0 +1,5 @@
+{
+  "dependencies": ["."],
+  "graphs": {"errorlens": "./graph.py:graph"},
+  "env": ".env"
+}

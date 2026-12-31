@@ -1,0 +1,435 @@
+@import "tailwindcss" source(none);
+@source "./main.jsx";
+:root {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  color: #242424;
+  background: white;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+a,
+textarea,
+input {
+  font: inherit;
+}
+button,
+a {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible,
+label:has(input:focus-visible) {
+  outline: 2px solid #737373;
+  outline-offset: 3px;
+}
+.shell {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+.shell aside {
+  width: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f7f7f6;
+  white-space: nowrap;
+}
+.expanded aside {
+  width: 250px;
+  padding: 24px 15px;
+  border-right: 1px solid #e9e9e8;
+  display: flex;
+  flex-direction: column;
+}
+.brand,
+.signature,
+.new,
+.icon,
+.primary,
+.attach-btn,
+.toolbar,
+.report-actions,
+.attachment,
+.progress,
+.card h2,
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  font-size: 20px;
+  font-weight: 660;
+  letter-spacing: -0.8px;
+  padding: 0 4px;
+}
+.mark {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.icon {
+  height: 30px;
+  width: 30px;
+  border-radius: 7px;
+  justify-content: center;
+  color: #666;
+}
+.icon:hover,
+nav button:hover,
+.attach-btn:hover {
+  background: #eaeae8;
+}
+.new {
+  border: 1px solid #dadad7;
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 13px;
+  margin: 34px 0 32px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 550;
+}
+.history-title {
+  font-size: 12px;
+  color: #797975;
+  margin: 0 10px 10px;
+}
+.shell nav {
+  overflow: auto;
+}
+nav button {
+  width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+  gap: 9px;
+}
+nav button span,
+header span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+nav svg {
+  flex: none;
+  color: #777;
+}
+.current {
+  background: #e9e9e7;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  height: 64px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 28px;
+  border-bottom: 1px solid #f0f0ee;
+  font-size: 14px;
+  color: #5a5a58;
+}
+.scroll-area {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+.welcome {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 36px 20px;
+}
+.hero-mark {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  background: #f5f5f3;
+  border: 1px solid #e8e8e4;
+  border-radius: 18px;
+}
+.large {
+  width: 34px;
+  height: 34px;
+}
+.welcome h1 {
+  font-size: clamp(27px, 3.1vw, 40px);
+  font-weight: 600;
+  letter-spacing: -1.8px;
+  margin: 20px 0 9px;
+}
+.welcome p {
+  color: #70706c;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.composer-wrap,
+.conversation {
+  width: min(100%, 760px);
+  margin: auto;
+}
+.conversation {
+  padding: 36px 22px 20px;
+}
+.conversation article {
+  margin: 0 0 26px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.signature {
+  font-weight: 650;
+  font-size: 14px;
+  margin-bottom: 8px;
+  gap: 6px;
+}
+.signature .mark {
+  width: 19px;
+  height: 19px;
+}
+.bubble,
+.card p,
+.feedback {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.user {
+  text-align: right;
+}
+.user .bubble {
+  display: inline-block;
+  max-width: 88%;
+  background: #f3f3f1;
+  border-radius: 18px;
+  padding: 10px 16px;
+  text-align: left;
+}
+footer {
+  padding: 10px 22px max(22px, env(safe-area-inset-bottom));
+  background: white;
+}
+.composer {
+  border: 1px solid #d8d8d4;
+  border-radius: 20px;
+  box-shadow: 0 3px 14px #00000007;
+  padding: 14px;
+}
+.composer:focus-within {
+  border-color: #a4a49e;
+}
+.composer textarea {
+  width: 100%;
+  resize: none;
+  outline: none;
+  padding: 1px 4px;
+  font-size: 15px;
+}
+.toolbar {
+  justify-content: space-between;
+}
+.attach-btn,
+.attachment {
+  font-size: 12px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  color: #52524e;
+  gap: 6px;
+}
+.attach-btn {
+  border: 1px solid #e5e5e1;
+}
+.attachment {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  background: #f2f2f0;
+  margin: 0 0 9px;
+}
+.send {
+  background: #232323;
+  color: white;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.send:disabled {
+  opacity: 1;
+  background: #eaeae7;
+  color: #969690;
+}
+.card {
+  border: 1px solid #deded9;
+  padding: 22px;
+  border-radius: 16px;
+}
+.card h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.card p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 12px 0 18px;
+  color: #53534f;
+}
+.options {
+  display: grid;
+  gap: 7px;
+}
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border: 1px solid #e4e4df;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.options input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: #242424;
+  cursor: pointer;
+}
+.options .picked {
+  border-color: #777771;
+  background: #f6f6f3;
+}
+.box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #babab4;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.picked .box {
+  color: white;
+  background: #252525;
+  border-color: #252525;
+}
+.input-label {
+  display: block;
+  font-size: 13px;
+  margin: 17px 0 13px;
+}
+.input-label span {
+  color: #82827b;
+  font-size: 12px;
+  margin-left: 8px;
+}
+.input-label textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #deded8;
+  border-radius: 9px;
+  padding: 9px;
+  margin-top: 6px;
+  font-size: 14px;
+  resize: vertical;
+}
+.primary {
+  display: inline-flex;
+  background: #242424;
+  color: white;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+.report-actions {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.report-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.progress,
+.feedback {
+  font-size: 13px;
+  padding: 6px;
+  color: #565650;
+}
+.scrim {
+  display: none;
+}
+@media (max-width: 760px) {
+  .expanded aside {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 3;
+  }
+  .expanded .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0003;
+    z-index: 2;
+  }
+  header {
+    height: 52px;
+    padding: 0 15px;
+  }
+  footer {
+    padding: 8px 12px max(12px, env(safe-area-inset-bottom));
+  }
+  .conversation {
+    padding: 20px 14px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .welcome p {
+    max-width: 265px;
+  }
+  .composer textarea {
+    font-size: 16px;
+  }
+}
+.report-actions .generate {
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.conclusion + .conclusion {
+  margin-top: 14px;
+}
+.conclusion strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.assistant .bubble {white-space:normal;overflow-x:auto}
+.assistant .bubble :is(p,ul,ol,table,pre,blockquote)+* {margin-top:.65em}
+.assistant .bubble :is(h1,h2,h3,h4,h5,h6){font-weight:650;margin:.8em 0 .35em}
+.assistant .bubble ul,.assistant .bubble ol {padding-left:1.5em;list-style:disc}
+.assistant .bubble ol {list-style:decimal}
+.assistant .bubble table {border-collapse:collapse;font-size:.92em}
+.assistant .bubble :is(th,td){border:1px solid #deded9;padding:4px 9px;text-align:left}

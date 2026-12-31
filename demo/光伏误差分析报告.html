@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fafafa" />
+    <title>ErrorLens · 科研预测误差分析</title>
+    <style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #232528;
+  background: #fafafa;
+  font:
+    15px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  color: inherit;
+}
+button:focus-visible,
+summary:focus-visible,
+.drop:focus-within {
+  outline: 3px solid #4678a3;
+  outline-offset: 3px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 30px clamp(22px, 5vw, 80px);
+  position: relative;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 650 23px/1.2 system-ui;
+  letter-spacing: -0.8px;
+}
+#context,
+.intro,
+.muted,
+.legend,
+.num,
+.file,
+.subtitle,
+.example {
+  color: #63696f;
+}
+#context {
+  font-size: 12px;
+}
+.help {
+  margin-left: auto;
+  position: relative;
+  z-index: 2;
+}
+.help summary {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  list-style: none;
+  color: #666;
+  font: bold 14px system-ui;
+}
+.help summary:before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1.6px solid #888;
+  border-radius: 50%;
+}
+.help summary::-webkit-details-marker {
+  display: none;
+}
+.help p {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  width: min(290px, 82vw);
+  margin: 0;
+  padding: 14px 17px;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  font-size: 13px;
+  box-shadow: 0 6px 22px #20252a12;
+}
+.landing {
+  max-width: 610px;
+  margin: clamp(40px, 9vh, 105px) auto 50px;
+  padding: 0 20px;
+  text-align: center;
+}
+.landing h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.3vw, 39px);
+  letter-spacing: -0.055em;
+  line-height: 1.4;
+}
+.subtitle {
+  font-size: clamp(15px, 1.6vw, 19px);
+  margin: 13px 0 0;
+}
+.uploadbox {
+  margin-top: clamp(30px, 6vh, 54px);
+  padding: 5px 20px 20px;
+  border: 1px solid #dadcdf;
+  border-radius: 16px;
+  background: white;
+  text-align: left;
+}
+.drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 106px;
+  padding: 14px 10px;
+  color: #52585e;
+}
+.drop + .drop {
+  border-top: 1px solid #e6e7e9;
+}
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop svg {
+  flex: none;
+}
+.file-info {
+  display: grid;
+  min-width: 0;
+}
+.file-info strong {
+  font-size: 18px;
+  color: #242629;
+}
+.file {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.add {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d7dade;
+  border-radius: 10px;
+  font-size: 22px;
+}
+.drop:hover,
+.drop.over {
+  background: #f7f8f9;
+}
+.drop.over .add,
+.drop:hover .add {
+  background: #ebedf0;
+}
+.primary,
+.example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.primary {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  background: #242d38;
+  color: #fff;
+  font-weight: 600;
+  font-size: 17px;
+}
+.primary:hover {
+  background: #364251;
+}
+.example {
+  margin: 12px auto 0;
+  padding: 8px 16px;
+  background: none;
+  border: 0;
+}
+.example:hover {
+  text-decoration: underline;
+}
+.error {
+  color: #98452f;
+  font-size: 13px;
+}
+.error:empty {
+  display: none;
+}
+body:not([data-page="home"]) header {
+  background: white;
+  border-bottom: 1px solid #dfe2e5;
+  padding-block: 16px;
+}
+body:not([data-page="home"]) .help {
+  display: none;
+}
+body:not([data-page="home"]) #app {
+  max-width: 1040px;
+  padding: 34px 24px 60px;
+  margin: auto;
+}
+h1,
+h2,
+p {
+  overflow-wrap: anywhere;
+}
+.page-title {
+  margin: 5px 0;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.intro {
+  margin: 2px 0 22px;
+}
+.backrow,
+.panelhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.secondary {
+  border: 1px solid #d7dade;
+  background: white;
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.secondary:hover {
+  background: #f1f3f4;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #d9dddf;
+  border-radius: 7px;
+  padding: 22px 25px;
+  margin-top: 15px;
+}
+h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+.muted,
+.legend {
+  font-size: 13px;
+}
+.legend {
+  white-space: nowrap;
+}
+.orange {
+  color: #a25339;
+}
+.green {
+  color: #3a7395;
+}
+.charthead,
+.rankrow {
+  display: grid;
+  grid-template-columns: 40px 84px 1fr 68px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 0 9px;
+}
+.charthead {
+  height: 35px;
+  background: #f4f6f7;
+  margin-top: 23px;
+  color: #61696d;
+  font-size: 12px;
+}
+.charthead > :last-child,
+.value {
+  text-align: right;
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font:
+    11px ui-monospace,
+    monospace;
+}
+.rankrow {
+  border: 0;
+  border-bottom: 1px solid #eceef0;
+  background: white;
+  text-align: left;
+  font:
+    14px ui-monospace,
+    monospace;
+  height: 42px;
+}
+.rankrow:hover,
+.rankrow.sel {
+  background: #eef3f6;
+}
+.track {
+  height: 14px;
+  position: relative;
+}
+.rankrow .track {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #e4e7e9 0 1px,
+    transparent 1px 25%
+  );
+  border-right: 1px solid #e4e7e9;
+}
+.rankrow .track:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  border-left: 1px solid #8b959b;
+}
+.bar {
+  height: 14px;
+  background: #bc7357;
+}
+.bar.low {
+  background: #5283a1;
+}
+.rankrow .bar {
+  position: absolute;
+  top: calc(50% - 7px);
+  left: 50%;
+}
+.rankrow .bar.low {
+  left: auto;
+  right: 50%;
+}
+.value {
+  font-variant-numeric: tabular-nums;
+}
+.panel > .muted:last-child {
+  margin-bottom: 0;
+}
+.detailgrid {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:clamp(24px,4vw,56px);
+}
+.record {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 12px 0 0;
+}
+.record dt,
+.record dd {
+  margin: 0;
+  padding: 6px 0;
+  border-top: 1px solid #e7e8e8;
+  font-size: 13px;
+}
+.record dt {
+  color: #666b70;
+}
+.record dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.compare {
+  margin: 20px 0;
+}
+.compare > div:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+.compare .track {
+  margin-top: 6px;
+  background: #f1f1ef;
+}
+.hyp { font-weight:600; }
+.disclosures { padding-block:0; }
+.disclosures details + details { border-top:1px solid #e2e4e6; }
+.disclosures summary {
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:51px; font-weight:600; list-style:none;
+}
+.disclosures summary::-webkit-details-marker {display:none;}
+.disclosures summary::after {
+  content:""; width:7px; height:7px; border:solid #737b82;
+  border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+}
+.disclosures details[open] summary::after {transform:rotate(225deg);}
+.disclosures details[open] {padding-bottom:14px;}
+.disclosures p {margin:4px 0 12px;}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+td,
+th {
+  text-align: left;
+  padding: 7px;
+  border-bottom: 1px solid #e2e4e4;
+}
+#tip {
+  position: fixed;
+  z-index: 3;
+  width: 265px;
+  pointer-events: none;
+  background: white;
+  border: 1px solid #cbd1d5;
+  border-radius: 6px;
+  padding: 14px;
+  box-shadow: 0 5px 20px #26344020;
+}
+#tip .record dt,
+#tip .record dd {
+  font-size: 12px;
+  padding: 3px 0;
+}
+@media (max-width: 650px) {
+  header {
+    padding: 18px 20px;
+  }
+  .landing {
+    margin-top: 8vh;
+  }
+  .uploadbox {
+    padding: 4px 13px 13px;
+  }
+  .drop {
+    min-height: 92px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  body:not([data-page="home"]) #app {
+    padding: 24px 12px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .charthead,
+  .rankrow {
+    grid-template-columns: 26px 43px 1fr 45px;
+    gap: 5px;
+    padding-inline: 2px;
+  }
+  .detailgrid {
+    grid-template-columns: 1fr;
+  }
+  .panel.disclosures { padding-block:0; }
+  .page-title {
+    font-size: 26px;
+  }
+  .panelhead {
+    align-items: flex-start;
+  }
+  .legend {
+    font-size: 11px;
+  }
+  .intro {
+    font-size: 13px;
+  }
+}
+.sample-link {color:#376b8a;text-underline-offset:3px}
+#original-sheet {width:min(1160px,94vw);max-height:88vh;padding:0;border:1px solid #cad1d5;border-radius:9px;color:inherit;box-shadow:0 15px 55px #24313d30}
+#original-sheet::backdrop {background:#21282e66}
+body:has(#original-sheet[open]) {overflow:hidden}
+.viewer-head {display:flex;justify-content:space-between;align-items:center;padding:15px 20px;gap:12px}
+.sheet-scroll {max-height:65vh;overflow:auto;overscroll-behavior:contain}
+.sheet-grid {width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font:13px/1.5 ui-monospace,monospace}
+.sheet-grid td,.sheet-grid th {padding:6px 10px;border:solid #dbe1e2;border-width:0 1px 1px 0;white-space:nowrap}
+.sheet-grid thead {position:sticky;top:0;z-index:1;background:#f0f4f3}
+.sheet-grid thead tr:first-child th,.sheet-grid tbody th {background:#e8edec;text-align:center;color:#53615d}
+.sheet-grid tbody td {text-align:right}
+.sheet-grid .target-row>* {background:#d8efdf;color:#174b32;box-shadow:inset 0 1px #66a47c,inset 0 -1px #66a47c}
+
+.doc-link {
+  flex-shrink: 0;
+  align-self: center;
+  color: #53615d;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.doc-link:hover {
+  color: #376b8a;
+  text-decoration: underline;
+}
+body {background:white}
+#app {overflow-wrap:anywhere}
+.charthead,.rankrow {grid-template-columns:40px minmax(100px,1fr) 80px 80px minmax(120px,3fr) 78px}
+.rankrow {height:auto;min-height:48px}
+.identity {display:flex;align-items:center;gap:4px;min-width:0}
+.identity b {overflow-wrap:anywhere}
+.jump,.switch {background:none;border:0;color:#376b8a;padding:3px 5px}
+.jump {font-size:20px;opacity:0;flex:none}
+.rankrow:hover .jump,.rankrow:focus-within .jump {opacity:1}
+.rankrow .track {min-height:32px}
+.switch {text-decoration:underline}
+#peer-table {margin-top:12px}
+.record dd,.record dt,.panel p {white-space:pre-wrap;overflow-wrap:anywhere}
+@media (hover:none),(pointer:coarse) {.jump {opacity:1}}
+@media(max-width:700px){
+ .charthead,.rankrow {grid-template-columns:24px minmax(68px,1fr) minmax(65px,1.4fr) minmax(50px,auto);gap:4px}
+ .charthead .actual,.charthead .predicted {display:none}
+ .rankrow .actual,.rankrow .predicted {grid-row:2;font-size:12px;color:#646b70}
+ .rankrow .actual {grid-column:2}
+ .rankrow .predicted {grid-column:3/5}
+ .rankrow .actual:before {content:"实际 "}
+ .rankrow .predicted:before {content:"预测 "}
+ .rankrow {padding-block:7px;font-size:13px}
+ .jump {padding:4px;min-width:26px}
+ .panelhead,.backrow {flex-wrap:wrap}
+ .axis {font-size:10px}
+}
+
+.source-id {background:none;border:none;padding:0;text-decoration:underline}
+.rankrow .actual,.rankrow .predicted {font-variant-numeric:tabular-nums}
+.rankrow {cursor:pointer}
+body[data-page="verification"] .panel {padding:14px 18px;margin-top:10px}
+body[data-page="verification"] .compare {margin:8px 0}
+body[data-page="verification"] .panel p {margin:6px 0}
+#peer-table th,#peer-table td {padding:4px 8px}
+.detail-nav {display:flex;gap:6px;flex-wrap:wrap}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.1"
+          stroke-linecap="round"
+        >
+          <path
+            d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3m4-4h10"
+          /></svg
+        >ErrorLens
+      </div>
+      <span id="context"></span>
+    </header>
+    <main id="app"></main>
+    <div id="tip" hidden></div>
+    <script type="application/json" id="report-data">{"filename": "simulated_pv.csv", "total": 20, "headers": ["sample_id", "actual", "predicted", "irradiance_w_m2", "module_temp_c", "shade_pct"], "actualCol": "actual", "predictedCol": "predicted", "core": "误差最大的样本中，PV04 与 PV11 为显著高估且遮阴比例很高，PV17 为显著低估且遮阴比例很低；入选组整体辐照度、组件温度和遮阴比例均高于其余组（E1、E2、E3）。", "target": "光伏输出功率", "unit": "kW", "errorUnit": "kW", "featureUnits": {"irradiance_w_m2": "W/m²", "module_temp_c": "°C", "shade_pct": "%"}, "sections": ["误差排名", "原始样本", "特征对比", "原始行与误差核验", "偏差原因假设", "进一步核查建议"], "extra": "请用简洁的中文说明。", "status": "completed", "notice": "", "rankings": [{"eid": "E1", "total": 20, "top_k": 10, "ranking": [{"sample_id": "PV04", "csv_line": 5, "actual": 38.6, "predicted": 72.1, "error": 33.5, "abs_error": 33.5}, {"sample_id": "PV11", "csv_line": 12, "actual": 35.4, "predicted": 61.2, "error": 25.8, "abs_error": 25.8}, {"sample_id": "PV17", "csv_line": 18, "actual": 81.6, "predicted": 63.1, "error": -18.5, "abs_error": 18.5}, {"sample_id": "PV18", "csv_line": 19, "actual": 60.5, "predicted": 64.1, "error": 3.6, "abs_error": 3.6}, {"sample_id": "PV06", "csv_line": 7, "actual": 57.8, "predicted": 54.6, "error": -3.2, "abs_error": 3.2}, {"sample_id": "PV10", "csv_line": 11, "actual": 73.9, "predicted": 77.0, "error": 3.1, "abs_error": 3.1}, {"sample_id": "PV02", "csv_line": 3, "actual": 76.5, "predicted": 74.1, "error": -2.4, "abs_error": 2.4}, {"sample_id": "PV08", "csv_line": 9, "actual": 68.7, "predicted": 71.1, "error": 2.4, "abs_error": 2.4}, {"sample_id": "PV12", "csv_line": 13, "actual": 64.1, "predicted": 66.5, "error": 2.4, "abs_error": 2.4}, {"sample_id": "PV20", "csv_line": 21, "actual": 70.2, "predicted": 68.0, "error": -2.2, "abs_error": 2.2}]}], "samples": [{"sample_id": "PV04", "csv_line": 5, "actual": 38.6, "predicted": 72.1, "features": {"irradiance_w_m2": 840.0, "module_temp_c": 42.0, "shade_pct": 48.0}, "raw": {"sample_id": "PV04", "actual": "38.6", "predicted": "72.1", "irradiance_w_m2": "840", "module_temp_c": "42", "shade_pct": "48"}, "eid": "E2", "error": 33.5}, {"sample_id": "PV11", "csv_line": 12, "actual": 35.4, "predicted": 61.2, "features": {"irradiance_w_m2": 700.0, "module_temp_c": 39.0, "shade_pct": 42.0}, "raw": {"sample_id": "PV11", "actual": "35.4", "predicted": "61.2", "irradiance_w_m2": "700", "module_temp_c": "39", "shade_pct": "42"}, "eid": "E2", "error": 25.8}, {"sample_id": "PV17", "csv_line": 18, "actual": 81.6, "predicted": 63.1, "features": {"irradiance_w_m2": 930.0, "module_temp_c": 44.0, "shade_pct": 1.0}, "raw": {"sample_id": "PV17", "actual": "81.6", "predicted": "63.1", "irradiance_w_m2": "930", "module_temp_c": "44", "shade_pct": "1"}, "eid": "E2", "error": -18.5}, {"sample_id": "PV18", "csv_line": 19, "actual": 60.5, "predicted": 64.1, "features": {"irradiance_w_m2": 730.0, "module_temp_c": 40.0, "shade_pct": 5.0}, "raw": {"sample_id": "PV18", "actual": "60.5", "predicted": "64.1", "irradiance_w_m2": "730", "module_temp_c": "40", "shade_pct": "5"}, "eid": "E2", "error": 3.6}, {"sample_id": "PV06", "csv_line": 7, "actual": 57.8, "predicted": 54.6, "features": {"irradiance_w_m2": 680.0, "module_temp_c": 37.0, "shade_pct": 4.0}, "raw": {"sample_id": "PV06", "actual": "57.8", "predicted": "54.6", "irradiance_w_m2": "680", "module_temp_c": "37", "shade_pct": "4"}, "eid": "E2", "error": -3.2}, {"sample_id": "PV10", "csv_line": 11, "actual": 73.9, "predicted": 77.0, "features": {"irradiance_w_m2": 900.0, "module_temp_c": 48.0, "shade_pct": 5.0}, "raw": {"sample_id": "PV10", "actual": "73.9", "predicted": "77.0", "irradiance_w_m2": "900", "module_temp_c": "48", "shade_pct": "5"}, "eid": "E2", "error": 3.1}, {"sample_id": "PV02", "csv_line": 3, "actual": 76.5, "predicted": 74.1, "features": {"irradiance_w_m2": 880.0, "module_temp_c": 43.0, "shade_pct": 1.0}, "raw": {"sample_id": "PV02", "actual": "76.5", "predicted": "74.1", "irradiance_w_m2": "880", "module_temp_c": "43", "shade_pct": "1"}, "eid": "E2", "error": -2.4}, {"sample_id": "PV08", "csv_line": 9, "actual": 68.7, "predicted": 71.1, "features": {"irradiance_w_m2": 810.0, "module_temp_c": 45.0, "shade_pct": 3.0}, "raw": {"sample_id": "PV08", "actual": "68.7", "predicted": "71.1", "irradiance_w_m2": "810", "module_temp_c": "45", "shade_pct": "3"}, "eid": "E2", "error": 2.4}, {"sample_id": "PV12", "csv_line": 13, "actual": 64.1, "predicted": 66.5, "features": {"irradiance_w_m2": 750.0, "module_temp_c": 40.0, "shade_pct": 2.0}, "raw": {"sample_id": "PV12", "actual": "64.1", "predicted": "66.5", "irradiance_w_m2": "750", "module_temp_c": "40", "shade_pct": "2"}, "eid": "E2", "error": 2.4}, {"sample_id": "PV20", "csv_line": 21, "actual": 70.2, "predicted": 68.0, "features": {"irradiance_w_m2": 820.0, "module_temp_c": 46.0, "shade_pct": 2.0}, "raw": {"sample_id": "PV20", "actual": "70.2", "predicted": "68.0", "irradiance_w_m2": "820", "module_temp_c": "46", "shade_pct": "2"}, "eid": "E2", "error": -2.2}], "groups": [{"eid": "E3", "selected_count": 10, "other_count": 10, "selected_ids": ["PV04", "PV11", "PV17", "PV18", "PV06", "PV10", "PV02", "PV08", "PV12", "PV20"], "other_ids": ["PV01", "PV03", "PV05", "PV07", "PV09", "PV13", "PV14", "PV15", "PV16", "PV19"], "features": {"irradiance_w_m2": {"selected_mean": 804.0, "other_mean": 672.0, "difference": 132.0, "selected_count": 10, "other_count": 10}, "module_temp_c": {"selected_mean": 42.4, "other_mean": 37.5, "difference": 4.9, "selected_count": 10, "other_count": 10}, "shade_pct": {"selected_mean": 11.3, "other_mean": 1.7, "difference": 9.6, "selected_count": 10, "other_count": 10}}, "notice": ""}], "summary": {"偏差原因假设": "高遮阴样本可能被模型系统性高估，而低遮阴高辐照样本可能被低估，提示模型对遮阴特征的处理不足；但样本量小且为模拟数据，特征差异仅表明相关，不能确定因果（E2、E3）。", "进一步核查建议": "建议核查遮阴比例与误差的散点关系及分组回归，并检查模型是否使用遮阴特征、是否存在特征缩放或训练集覆盖不足；同时复核 PV04、PV11、PV17 的原始记录与预测流程（E1、E2）。"}, "references": {"E1": ["data/simulated_pv.csv:5 PV04", "data/simulated_pv.csv:12 PV11", "data/simulated_pv.csv:18 PV17", "data/simulated_pv.csv:19 PV18", "data/simulated_pv.csv:7 PV06", "data/simulated_pv.csv:11 PV10", "data/simulated_pv.csv:3 PV02", "data/simulated_pv.csv:9 PV08", "data/simulated_pv.csv:13 PV12", "data/simulated_pv.csv:21 PV20"], "E2": ["data/simulated_pv.csv:5 PV04", "data/simulated_pv.csv:12 PV11", "data/simulated_pv.csv:18 PV17", "data/simulated_pv.csv:19 PV18", "data/simulated_pv.csv:7 PV06", "data/simulated_pv.csv:11 PV10", "data/simulated_pv.csv:3 PV02", "data/simulated_pv.csv:9 PV08", "data/simulated_pv.csv:13 PV12", "data/simulated_pv.csv:21 PV20"], "E3": ["data/simulated_pv.csv:5 PV04", "data/simulated_pv.csv:12 PV11", "data/simulated_pv.csv:18 PV17", "data/simulated_pv.csv:19 PV18", "data/simulated_pv.csv:7 PV06", "data/simulated_pv.csv:11 PV10", "data/simulated_pv.csv:3 PV02", "data/simulated_pv.csv:9 PV08", "data/simulated_pv.csv:13 PV12", "data/simulated_pv.csv:21 PV20", "data/simulated_pv.csv:2 PV01", "data/simulated_pv.csv:4 PV03", "data/simulated_pv.csv:6 PV05", "data/simulated_pv.csv:8 PV07", "data/simulated_pv.csv:10 PV09", "data/simulated_pv.csv:14 PV13", "data/simulated_pv.csv:15 PV14", "data/simulated_pv.csv:16 PV15", "data/simulated_pv.csv:17 PV16", "data/simulated_pv.csv:20 PV19"]}, "source": [{"sample_id": "PV01", "line": 2, "raw": {"sample_id": "PV01", "actual": "61.2", "predicted": "62.4", "irradiance_w_m2": "710", "module_temp_c": "38", "shade_pct": "2"}}, {"sample_id": "PV02", "line": 3, "raw": {"sample_id": "PV02", "actual": "76.5", "predicted": "74.1", "irradiance_w_m2": "880", "module_temp_c": "43", "shade_pct": "1"}}, {"sample_id": "PV03", "line": 4, "raw": {"sample_id": "PV03", "actual": "49.0", "predicted": "50.2", "irradiance_w_m2": "560", "module_temp_c": "33", "shade_pct": "3"}}, {"sample_id": "PV04", "line": 5, "raw": {"sample_id": "PV04", "actual": "38.6", "predicted": "72.1", "irradiance_w_m2": "840", "module_temp_c": "42", "shade_pct": "48"}}, {"sample_id": "PV05", "line": 6, "raw": {"sample_id": "PV05", "actual": "85.1", "predicted": "87.0", "irradiance_w_m2": "990", "module_temp_c": "51", "shade_pct": "0"}}, {"sample_id": "PV06", "line": 7, "raw": {"sample_id": "PV06", "actual": "57.8", "predicted": "54.6", "irradiance_w_m2": "680", "module_temp_c": "37", "shade_pct": "4"}}, {"sample_id": "PV07", "line": 8, "raw": {"sample_id": "PV07", "actual": "41.6", "predicted": "40.3", "irradiance_w_m2": "470", "module_temp_c": "28", "shade_pct": "2"}}, {"sample_id": "PV08", "line": 9, "raw": {"sample_id": "PV08", "actual": "68.7", "predicted": "71.1", "irradiance_w_m2": "810", "module_temp_c": "45", "shade_pct": "3"}}, {"sample_id": "PV09", "line": 10, "raw": {"sample_id": "PV09", "actual": "53.2", "predicted": "52.8", "irradiance_w_m2": "600", "module_temp_c": "35", "shade_pct": "1"}}, {"sample_id": "PV10", "line": 11, "raw": {"sample_id": "PV10", "actual": "73.9", "predicted": "77.0", "irradiance_w_m2": "900", "module_temp_c": "48", "shade_pct": "5"}}, {"sample_id": "PV11", "line": 12, "raw": {"sample_id": "PV11", "actual": "35.4", "predicted": "61.2", "irradiance_w_m2": "700", "module_temp_c": "39", "shade_pct": "42"}}, {"sample_id": "PV12", "line": 13, "raw": {"sample_id": "PV12", "actual": "64.1", "predicted": "66.5", "irradiance_w_m2": "750", "module_temp_c": "40", "shade_pct": "2"}}, {"sample_id": "PV13", "line": 14, "raw": {"sample_id": "PV13", "actual": "79.3", "predicted": "77.5", "irradiance_w_m2": "940", "module_temp_c": "50", "shade_pct": "2"}}, {"sample_id": "PV14", "line": 15, "raw": {"sample_id": "PV14", "actual": "46.7", "predicted": "47.0", "irradiance_w_m2": "520", "module_temp_c": "31", "shade_pct": "0"}}, {"sample_id": "PV15", "line": 16, "raw": {"sample_id": "PV15", "actual": "55.8", "predicted": "57.4", "irradiance_w_m2": "660", "module_temp_c": "38", "shade_pct": "4"}}, {"sample_id": "PV16", "line": 17, "raw": {"sample_id": "PV16", "actual": "67.4", "predicted": "65.8", "irradiance_w_m2": "780", "module_temp_c": "41", "shade_pct": "1"}}, {"sample_id": "PV17", "line": 18, "raw": {"sample_id": "PV17", "actual": "81.6", "predicted": "63.1", "irradiance_w_m2": "930", "module_temp_c": "44", "shade_pct": "1"}}, {"sample_id": "PV18", "line": 19, "raw": {"sample_id": "PV18", "actual": "60.5", "predicted": "64.1", "irradiance_w_m2": "730", "module_temp_c": "40", "shade_pct": "5"}}, {"sample_id": "PV19", "line": 20, "raw": {"sample_id": "PV19", "actual": "43.2", "predicted": "44.1", "irradiance_w_m2": "490", "module_temp_c": "30", "shade_pct": "2"}}, {"sample_id": "PV20", "line": 21, "raw": {"sample_id": "PV20", "actual": "70.2", "predicted": "68.0", "irradiance_w_m2": "820", "module_temp_c": "46", "shade_pct": "2"}}], "peers": {}}</script>
+    <script>"use strict";
+const data = JSON.parse(document.getElementById("report-data").textContent);
+const app = document.querySelector("#app");
+const tip = document.querySelector("#tip");
+const has = (name) => data.sections.includes(name);
+const unit = data.unit,
+  errorUnit = data.errorUnit;
+let rankScroll = 0;
+const esc = (v) =>
+  String(v).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const dl = (pairs) =>
+  '<dl class="record">' +
+  pairs
+    .map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>")
+    .join("") +
+  "</dl>";
+function preview(r, e, el) {
+  tip.innerHTML =
+    "<b>" +
+    esc(r.sample_id) +
+    "</b>" +
+    dl([
+      ["实际值", r.actual + unit],
+      ["预测值", r.predicted + unit],
+      ["预测误差", signed(r.error) + errorUnit],
+    ]);
+  tip.hidden = false;
+  const rect = el.getBoundingClientRect(),
+    x = e.clientX ?? rect.left + 100,
+    y = e.clientY ?? rect.top;
+  tip.style.left =
+    Math.max(4, Math.min(innerWidth - tip.offsetWidth - 8, x + 16)) + "px";
+  tip.style.top =
+    Math.max(4, Math.min(innerHeight - tip.offsetHeight - 8, y + 14)) + "px";
+}
+function openSource(link) {
+  const line = Number(link.dataset.line);
+  const record = data.source.find(
+    (row) => row.line === line && row.sample_id === link.dataset.id,
+  );
+  if (!record) return;
+  const headers = data.headers;
+
+  const dialog = document.createElement("dialog");
+  dialog.id = "original-sheet";
+  dialog.setAttribute("aria-labelledby", "source-title");
+  dialog.innerHTML = `<div class="viewer-head"><div><h2 id="source-title">${esc(data.filename)}</h2><span class="muted">CSV · ${esc(link.dataset.id)} · 第 ${line} 行 · 按文件物理行计数，含表头，多行记录取末行</span></div><button class="secondary" autofocus>关闭</button></div>
+    <div class="sheet-scroll" tabindex="0" aria-label="原始工作表"><table class="sheet-grid"><thead><tr><th></th>${headers.map((_, i) => "<th>" + (i + 1) + "</th>").join("")}</tr>
+    <tr><th>1</th>${headers.map((h) => "<th>" + esc(h) + "</th>").join("")}</tr></thead><tbody>
+    ${data.source.map((row) => `<tr${row.line === line ? ' class="target-row"' : ""}><th scope="row">${row.line}</th>${headers.map((key) => "<td>" + esc(row.raw[key] ?? "") + "</td>").join("")}</tr>`).join("")}</tbody></table></div>`;
+  const returnY = window.scrollY;
+  document.body.append(dialog);
+  dialog.querySelector("button").onclick = () => dialog.close();
+  dialog.onclose = () => {
+    dialog.remove();
+    link.focus({ preventScroll: true });
+    window.scrollTo(0, returnY);
+  };
+  dialog.showModal();
+  const viewport = dialog.querySelector(".sheet-scroll");
+  const target = dialog.querySelector(".target-row");
+  viewport.scrollTop =
+    target.getBoundingClientRect().top -
+    viewport.getBoundingClientRect().top -
+    (viewport.clientHeight - target.offsetHeight) / 2;
+}
+function signed(value) {
+  return (value > 0 ? "+" : "") + value;
+}
+const direction = (err) => (err > 0 ? "高估" : err < 0 ? "低估" : "一致");
+function nav(name) {
+  tip.hidden = true;
+  document.body.dataset.page =
+    name === "发现异常" ? "analysis" : "verification";
+  document.querySelector("#context").textContent = data.target + " / " + name;
+}
+function section(title, content) {
+  return (
+    '<section class="panel"><h2>' +
+    esc(title) +
+    "</h2>" +
+    content +
+    "</section>"
+  );
+}
+const original = new Map(data.source.map((row) => [row.sample_id, row]));
+const records = new Map(data.samples.map((r) => [r.sample_id, r]));
+for (const g of data.rankings) {
+  for (const r of g.ranking) records.set(r.sample_id, { ...r, eid: g.eid });
+}
+const overview = document.createElement("div");
+const details = document.createElement("div");
+app.append(overview, details);
+function recordFor(id) {
+  const row = original.get(id);
+  return (
+    records.get(id) || {
+      sample_id: id,
+      csv_line: row.line,
+      actual: row.raw[data.actualCol],
+      predicted: row.raw[data.predictedCol],
+    }
+  );
+}
+const pvFields = new Map([
+  ["irradiance_w_m2", ["辐照度", "W/m²"]],
+  ["module_temp_c", ["组件温度", "°C"]],
+  ["shade_pct", ["遮阴比例", "%"]],
+]);
+function fieldName(key) {
+  if (key === data.actualCol) return "实际值";
+  if (key === data.predictedCol) return "预测值";
+  if (key === "sample_id") return "样本编号";
+  return pvFields.get(key)?.[0] || key;
+}
+function fieldUnit(key) {
+  if ([data.actualCol, data.predictedCol].includes(key)) return unit;
+  return data.featureUnits[key] || pvFields.get(key)?.[1] || "";
+}
+function sampleLink(id) {
+  const row = original.get(id);
+  return (
+    '<button class="sample-link source-id" data-id="' +
+    esc(id) +
+    '" data-line="' +
+    row.line +
+    '">' +
+    esc(id) +
+    "</button>"
+  );
+}
+function publicText(text) {
+  // Strip only validated receipt identifiers; a CSV sample can itself be named E1.
+  const clean = text
+    .replace(/[（(]E\d+(?:[、，,，\s]+E\d+)*[）)]/g, "")
+    .replace(/\bE\d+\b/g, (id) =>
+      Object.hasOwn(data.references, id) && !original.has(id) ? "" : id,
+    );
+  const ids = [...original.keys()]
+    .filter((id) => clean.includes(id))
+    .sort((a, b) => b.length - a.length);
+  if (!ids.length) return esc(clean);
+  const pattern = ids
+    .map((id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+  return clean
+    .split(
+      new RegExp("(?<![A-Za-z0-9_])(" + pattern + ")(?![A-Za-z0-9_])", "g"),
+    )
+    .map((part, i) => (i % 2 ? sampleLink(part) : esc(part)))
+    .join("");
+}
+function groupPanels() {
+  if (!has("特征对比")) return "";
+  const tables = data.groups
+    .map((g) => {
+      const rows = Object.entries(g.features)
+        .map(([key, f]) => {
+          const u = fieldUnit(key);
+          return (
+            "<tr><td>" +
+            esc(fieldName(key)) +
+            "</td>" +
+            [f.selected_mean, f.other_mean]
+              .map((v) => "<td>" + esc(v + " " + u) + "</td>")
+              .join("") +
+            "<td>" +
+            esc(signed(f.difference) + " " + (u === "%" ? "个百分点" : u)) +
+            "</td></tr>"
+          );
+        })
+        .join("");
+      return (
+        '<div class="scroll"><table><thead><tr><th>特征</th><th>入选组均值（' +
+        g.selected_count +
+        "）</th><th>对照组均值（" +
+        g.other_count +
+        "）</th><th>均值差</th></tr></thead><tbody>" +
+        rows +
+        "</tbody></table></div>"
+      );
+    })
+    .join("");
+  return section("组间特征对比", tables || "本次未取得分组对比回执。");
+}
+function inspection(r) {
+  if (!has("原始样本")) return "";
+  const peers = Object.hasOwn(data.peers, r.sample_id)
+    ? data.peers[r.sample_id]
+    : {};
+  const group = data.groups.find((g) => g.selected_ids.includes(r.sample_id));
+  const options = group?.other_ids
+    .map((id) => "<option>" + esc(id) + "</option>")
+    .join("");
+  return section(
+    "样本核查与对照",
+    (options && !peers.counter_id
+      ? '<label>对照组样本　<select id="peer">' + options + "</select></label>"
+      : "") + '<div class="scroll" id="peer-table"></div>',
+  );
+}
+function bindInspection(r) {
+  const table = details.querySelector("#peer-table");
+  if (!table) return;
+  const peers = Object.hasOwn(data.peers, r.sample_id)
+    ? data.peers[r.sample_id]
+    : {};
+  const select = details.querySelector("#peer");
+  function update() {
+    const columns = [
+      ["当前样本", r.sample_id],
+      ["支持样本", peers.support_id],
+      ["对照样本", peers.counter_id || select?.value],
+    ].filter(([, id]) => original.has(id));
+    const header = columns
+      .map(([role, id]) => "<th>" + role + " · " + sampleLink(id) + "</th>")
+      .join("");
+    const rows = data.headers
+      .filter(
+        (k) =>
+          k !== "sample_id" &&
+          (columns.length > 1 ||
+            ![data.actualCol, data.predictedCol].includes(k)),
+      )
+      .map(
+        (k) =>
+          "<tr><td>" +
+          esc(fieldName(k)) +
+          (fieldUnit(k) ? "（" + esc(fieldUnit(k)) + "）" : "") +
+          "</td>" +
+          columns
+            .map(
+              ([, id]) =>
+                "<td>" + esc(original.get(id).raw[k] ?? "—") + "</td>",
+            )
+            .join("") +
+          "</tr>",
+      )
+      .join("");
+    table.innerHTML =
+      "<table><thead><tr><th>字段</th>" +
+      header +
+      "</tr></thead><tbody>" +
+      rows +
+      "</tbody></table>";
+  }
+  if (select) select.onchange = update;
+  update();
+}
+function hypothesis(r) {
+  if (!has("偏差原因假设")) return "";
+  const statement = data.summary["偏差原因假设"] || "";
+  const group = data.groups.find((g) => g.selected_ids.includes(r.sample_id));
+  const shade = original.get(r.sample_id).raw.shade_pct;
+  const baseline = group?.features.shade_pct?.other_mean;
+  const relevant =
+    shade != null &&
+    String(shade).trim() !== "" &&
+    Number.isFinite(baseline) &&
+    ((r.error > 0 &&
+      +shade > baseline &&
+      /高遮[阴挡].{0,18}高估/.test(statement)) ||
+      (r.error < 0 &&
+        +shade < baseline &&
+        /低遮[阴挡].{0,18}低估/.test(statement)));
+  const body = relevant
+    ? sampleLink(r.sample_id) +
+      " 的遮阴比例为 " +
+      esc(shade) +
+      "%，对照组均值为 " +
+      esc(baseline) +
+      "%，该样本出现" +
+      direction(r.error) +
+      "。可据此核查模型对遮阴的处理，现有记录尚不能确定原因。"
+    : "现有回执未给出可单独归因于该样本的证据。";
+  return section("AI 原因假设", "<p>" + body + "</p>");
+}
+function detail(r) {
+  nav("样本详情");
+  overview.hidden = true;
+  details.hidden = false;
+  const row = original.get(r.sample_id);
+  const max = Math.max(Math.abs(r.actual), Math.abs(r.predicted), 0.01);
+  const bars = [
+    ["实际值", r.actual],
+    ["预测值", r.predicted],
+  ]
+    .map(
+      ([label, v], i) =>
+        '<div class="compare"><div>' +
+        label +
+        "<b>" +
+        esc(v + unit) +
+        '</b></div><div class="track"><div class="bar ' +
+        (i ? "" : "low") +
+        '" style="width:' +
+        (Math.abs(v) / max) * 100 +
+        '%"></div></div></div>',
+    )
+    .join("");
+  const error =
+    r.error == null
+      ? "该样本暂无误差回执"
+      : direction(r.error) + "　" + signed(r.error) + errorUnit;
+  const ids = [
+    ...new Set([
+      ...data.rankings.flatMap((g) =>
+        g.ranking.slice(0, 10).map((x) => x.sample_id),
+      ),
+      ...data.samples.map((x) => x.sample_id),
+    ]),
+  ];
+  const index = ids.indexOf(r.sample_id);
+  const step = (i, label) =>
+    ids[i] !== undefined && index >= 0
+      ? '<button class="secondary move" data-id="' +
+        esc(ids[i]) +
+        '">' +
+        label +
+        "</button>"
+      : "";
+  details.innerHTML =
+    '<div class="backrow"><h1 class="page-title">样本详情</h1><span class="detail-nav">' +
+    step(index - 1, "上一个") +
+    step(index + 1, "下一个") +
+    '<button id="back" class="secondary">← 返回误差排名</button></span></div>' +
+    '<p class="intro">' +
+    esc(data.filename) +
+    " · " +
+    sampleLink(r.sample_id) +
+    " · CSV 第 " +
+    row.line +
+    " 行</p>" +
+    section(
+      "实际值、预测值与误差",
+      bars + "<b>预测误差　" + esc(error) + "</b>",
+    ) +
+    inspection(r) +
+    hypothesis(r);
+  details
+    .querySelectorAll(".move")
+    .forEach(
+      (button) => (button.onclick = () => detail(recordFor(button.dataset.id))),
+    );
+  bindInspection(r);
+  details.querySelector("#back").onclick = () => {
+    nav("发现异常");
+    details.hidden = true;
+    overview.hidden = false;
+    overview.querySelector(".sel .jump")?.focus({ preventScroll: true });
+    scrollTo(0, rankScroll);
+  };
+  scrollTo(0, 0);
+}
+app.addEventListener("click", (e) => {
+  const link = e.target.closest(".source-id");
+  if (link) openSource(link);
+});
+function rank() {
+  nav("发现异常");
+  let html =
+    '<h1 class="page-title">发现异常</h1><p class="intro">' +
+    esc(data.filename) +
+    " · " +
+    esc(data.target) +
+    " · " +
+    data.total +
+    " 个样本</p>";
+  if (data.core)
+    html += section("核心发现", "<p>" + publicText(data.core) + "</p>");
+  if (data.notice) html += "<p>" + esc(data.notice) + "</p>";
+  if (data.status !== "completed")
+    html += "<p>任务状态：" + esc(data.status) + "</p>";
+  for (const g of data.rankings) {
+    const top = g.ranking.slice(0, 10);
+    const axis = top.reduce((max, r) => Math.max(max, r.abs_error), 0) || 1;
+    html +=
+      '<section class="panel"><div class="panelhead"><div><h2>预测误差 Top ' +
+      top.length +
+      '</h2><span class="muted">' +
+      "按绝对误差降序 " +
+      esc(errorUnit) +
+      '</span></div><span class="legend"><span class="orange">● 高估</span>　<span class="green">● 低估</span></span></div>' +
+      '<div class="charthead"><span>排名</span><span>样本</span><span class="actual">实际值</span><span class="predicted">预测值</span><div class="axis"><span>−' +
+      axis +
+      "</span><span>0</span><span>+" +
+      axis +
+      "</span></div><span>误差</span></div>" +
+      top
+        .map(
+          (r, i) =>
+            '<div class="rankrow"><span class="num">' +
+            String(i + 1).padStart(2, "0") +
+            '</span><span class="identity"><b>' +
+            esc(r.sample_id) +
+            '</b><button class="jump" data-id="' +
+            esc(r.sample_id) +
+            '" aria-label="查看样本 ' +
+            esc(r.sample_id) +
+            '">→</button></span>' +
+            '<span class="actual">' +
+            r.actual +
+            '</span><span class="predicted">' +
+            r.predicted +
+            '</span><div class="track"><div class="bar ' +
+            (r.error < 0 ? "low" : "") +
+            '" style="width:' +
+            Math.abs(r.error / axis) * 50 +
+            '%"></div></div><span class="value">' +
+            signed(r.error) +
+            "</span></div>",
+        )
+        .join("") +
+      '<p class="muted">误差 = 预测值 − 实际值 · 点击样本行查看详情</p></section>';
+  }
+  html += groupPanels();
+  for (const label of ["样本差值", "进一步核查建议"]) {
+    if (has(label) && data.summary[label])
+      html += section(label, "<p>" + publicText(data.summary[label]) + "</p>");
+  }
+  const ranked = new Set(
+    data.rankings.flatMap((g) =>
+      g.ranking.slice(0, 10).map((r) => r.sample_id),
+    ),
+  );
+  const others = data.samples.filter((r) => !ranked.has(r.sample_id));
+  if (others.length)
+    html += section(
+      "回查样本",
+      others
+        .map(
+          (r) =>
+            '<button class="secondary to-detail" data-id="' +
+            esc(r.sample_id) +
+            '">' +
+            esc(r.sample_id) +
+            " →</button>",
+        )
+        .join(" "),
+    );
+  if (!ranked.size && !others.length && has("原始行与误差核验"))
+    html += section(
+      "原始记录",
+      data.source.map((r) => sampleLink(r.sample_id)).join(" "),
+    );
+  if (data.extra) html += section("补充要求", "<p>" + esc(data.extra) + "</p>");
+  overview.innerHTML = html;
+  overview.querySelectorAll(".rankrow").forEach((row) => {
+    const record = recordFor(row.querySelector(".jump").dataset.id);
+    row.onpointermove = (event) => {
+      if (event.pointerType !== "touch") preview(record, event, row);
+    };
+    row.onpointerleave = () => (tip.hidden = true);
+  });
+  overview.onclick = (e) => {
+    const row = e.target.closest(".rankrow");
+    const entry = row?.querySelector(".jump") || e.target.closest(".to-detail");
+    if (!entry) return;
+    rankScroll = scrollY;
+    overview.querySelector(".sel")?.classList.remove("sel");
+    row?.classList.add("sel");
+    detail(recordFor(entry.dataset.id));
+  };
+}
+rank();
+</script>
+  </body>
+</html>
