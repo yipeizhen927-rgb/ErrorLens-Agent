@@ -2,6 +2,8 @@
 
 预测值偏差最大的是哪些样本？它们的原始记录有什么共同点？ErrorLens 把这两个问题放在同一次分析里：上传 CSV，用中文说明想查什么，再从误差排名点回原始行。项目沿用了 [ErrorLens 原型](https://github.com/yipeizhen927-rgb/errorlens)的异常发现与样本核查设计。
 
+[产品设计思考](PRODUCT_DESIGN.md)
+
 ## 从聊天到报告
 
 ![ErrorLens 的聊天界面，底部可以上传 CSV 并输入分析需求](docs/images/chat.png)
